@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>闻香 · 香水推荐</title>
+<title>闻香 - 按感觉找香水</title>
 <script>document.documentElement.classList.add('js')</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,6 +14,7 @@
     --gold: #C9A96A; --gold-deep: #A68A56; --gold-light: #D8BC7E;
   }
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  /* type scale — display 闻香 clamp(96px,28vw,190px), h2 clamp(34px,6.5vw,44px), finder input clamp(24px,5.5vw,32px), body 14–16px, labels 11–12px */
   html { scroll-behavior: smooth; }
   body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
   .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; }
@@ -73,7 +74,7 @@
   .band .band-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #FFF; font-family: "Songti SC", "STSong", serif; font-size: clamp(24px, 5vw, 34px); letter-spacing: 10px; text-indent: 10px; padding: 0 20px; }
   .band .band-sub { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: 5px; }
   .card { background: transparent; border: none; border-radius: 0; padding: 8px 0 0; margin-top: 20px; }
-  textarea { width: 100%; border: none; border-bottom: 1px solid var(--line-soft); padding: 10px 2px 14px; font-size: 22px; line-height: 1.6; resize: none; outline: none; font-family: "Songti SC", "STSong", serif; background: transparent; color: var(--text); }
+  textarea { width: 100%; border: none; border-bottom: 1px solid var(--line-soft); padding: 10px 2px 14px; font-size: clamp(24px, 5.5vw, 32px); line-height: 1.5; resize: none; outline: none; font-family: "Songti SC", "STSong", serif; background: transparent; color: var(--text); }
   textarea:focus { border-bottom-color: var(--gold); }
   textarea::placeholder { color: var(--faint); font-style: italic; }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
@@ -170,8 +171,7 @@
   <noscript><div class="noscript-note">小提示：在 Safari / 浏览器里打开，体验更完整哦</div></noscript>
 
   <div class="card sec" id="find">
-    <div class="label">说出你的感觉</div>
-    <textarea id="q" rows="2" placeholder="比如：像是深蓝色大海的海浪……"></textarea>
+    <textarea id="q" rows="2" aria-label="写下你的感觉" placeholder="比如：像是深蓝色大海的海浪……"></textarea>
     <div class="pills" id="genderPills">
       <button class="pill on" data-g="all">不限男女</button>
       <button class="pill" data-g="男">男香</button>
@@ -196,7 +196,6 @@
 
   <div class="sec" id="occ">
     <h2 class="center">今天要去哪</h2>
-    <div class="goldrule center"></div>
     <div class="sub center">点一个场合，看看适合喷什么</div>
     <div class="chips" id="occChips" style="margin-top:12px"><span class="chip">日常</span><span class="chip">通勤</span><span class="chip">约会</span><span class="chip">正式</span><span class="chip">派对</span><span class="chip">运动</span><span class="chip">晚宴</span><span class="chip">夏日</span><span class="chip">秋冬</span></div>
     <div id="occResults"></div>
@@ -228,13 +227,13 @@
       </div>
     </div>
     <div class="sub center" id="allCount" style="margin-top:18px">共 100 款</div>
-    <div class="grid2" id="allGrid"><div class="mini" onclick="showDetail('sauvage')"><img data-pid="sauvage" src="images/sauvage.jpg" alt="旷野"><div class="brand">迪奥</div><h4>旷野<small>Dior Sauvage</small></h4><div class="fam">木质芳香 · 男香</div><div class="occ-line">日常 · 约会 · 派对</div></div><div class="mini" onclick="showDetail('acqua-di-gio')"><img data-pid="acqua-di-gio" src="images/acqua-di-gio.jpg" alt="寄情水"><div class="brand">阿玛尼</div><h4>寄情水<small>Acqua di Giò</small></h4><div class="fam">海洋柑橘 · 男香</div><div class="occ-line">日常 · 夏日 · 运动</div></div><div class="mini" onclick="showDetail('cool-water')"><img data-pid="cool-water" src="images/cool-water.jpg" alt="冷水"><div class="brand">大卫杜夫</div><h4>冷水<small>Davidoff Cool Water</small></h4><div class="fam">海洋芳香 · 男香</div><div class="occ-line">日常 · 夏日 · 运动</div></div><div class="mini" onclick="showDetail('aqva')"><img data-pid="aqva" src="images/aqva.jpg" alt="碧蓝"><div class="brand">宝格丽</div><h4>碧蓝<small>Bvlgari Aqva Pour Homme</small></h4><div class="fam">海洋木质 · 男香</div><div class="occ-line">约会 · 夏夜 · 派对</div></div><div class="mini" onclick="showDetail('issey')"><img data-pid="issey" src="images/issey.jpg" alt="一生之水"><div class="brand">三宅一生</div><h4>一生之水<small>L'Eau d'Issey Pour Homme</small></h4><div class="fam">柑橘木质 · 男香</div><div class="occ-line">通勤 · 日常 · 春夏</div></div><div class="mini" onclick="showDetail('bleu-chanel')"><img data-pid="bleu-chanel" src="images/bleu-chanel.jpg" alt="蔚蓝"><div class="brand">香奈儿</div><h4>蔚蓝<small>Bleu de Chanel</small></h4><div class="fam">木质芳香 · 男香</div><div class="occ-line">正式 · 通勤 · 约会</div></div><div class="mini" onclick="showDetail('aventus')"><img data-pid="aventus" src="images/aventus.jpg" alt="阿文图斯"><div class="brand">Creed</div><h4>阿文图斯<small>Creed Aventus</small></h4><div class="fam">果香木质 · 男香</div><div class="occ-line">正式 · 商务 · 约会</div></div><div class="mini" onclick="showDetail('terre')"><img data-pid="terre" src="images/terre.jpg" alt="大地"><div class="brand">爱马仕</div><h4>大地<small>Terre d'Hermès</small></h4><div class="fam">木质矿物 · 男香</div><div class="occ-line">秋冬 · 正式 · 日常</div></div><div class="mini" onclick="showDetail('oud-wood')"><img data-pid="oud-wood" src="images/oud-wood.jpg" alt="乌木沉香"><div class="brand">Tom Ford</div><h4>乌木沉香<small>Tom Ford Oud Wood</small></h4><div class="fam">木质乌木 · 中性香</div><div class="occ-line">晚宴 · 约会 · 秋冬</div></div><div class="mini" onclick="showDetail('santal33')"><img data-pid="santal33" src="images/santal33.jpg" alt="檀香33"><div class="brand">Le Labo</div><h4>檀香33<small>Le Labo Santal 33</small></h4><div class="fam">木质皮革 · 中性香</div><div class="occ-line">日常 · 约会 · 秋冬</div></div><div class="mini" onclick="showDetail('eros')"><img data-pid="eros" src="images/eros.jpg" alt="爱罗斯"><div class="brand">范思哲</div><h4>爱罗斯<small>Versace Eros</small></h4><div class="fam">清新东方 · 男香</div><div class="occ-line">派对 · 约会 · 夜店</div></div><div class="mini" onclick="showDetail('swy')"><img data-pid="swy" src="images/swy.jpg" alt="成就你挚爱"><div class="brand">阿玛尼</div><h4>成就你挚爱<small>Stronger With You Intensely</small></h4><div class="fam">东方辛辣 · 男香</div><div class="occ-line">约会 · 秋冬 · 晚宴</div></div><div class="mini" onclick="showDetail('mojave')"><img data-pid="mojave" src="images/mojave.jpg" alt="莫哈维之影"><div class="brand">Byredo</div><h4>莫哈维之影<small>Byredo Mojave Ghost</small></h4><div class="fam">木质花香 · 中性香</div><div class="occ-line">日常 · 约会 · 春夏</div></div><div class="mini" onclick="showDetail('coco')"><img data-pid="coco" src="images/coco.jpg" alt="可可小姐"><div class="brand">香奈儿</div><h4>可可小姐<small>Chanel Coco Mademoiselle</small></h4><div class="fam">花香柑橘 · 女香</div><div class="occ-line">约会 · 日常 · 派对</div></div><div class="mini" onclick="showDetail('lavie')"><img data-pid="lavie" src="images/lavie.jpg" alt="美丽人生"><div class="brand">兰蔻</div><h4>美丽人生<small>La Vie Est Belle</small></h4><div class="fam">花香美食 · 女香</div><div class="occ-line">约会 · 日常 · 秋冬</div></div><div class="mini" onclick="showDetail('libre')"><img data-pid="libre" src="images/libre.jpg" alt="自由之水"><div class="brand">YSL</div><h4>自由之水<small>YSL Libre</small></h4><div class="fam">薰衣草花香 · 女香</div><div class="occ-line">通勤 · 约会 · 日常</div></div><div class="mini" onclick="showDetail('jadore')"><img data-pid="jadore" src="images/jadore.jpg" alt="真我"><div class="brand">迪奥</div><h4>真我<small>Dior J'adore</small></h4><div class="fam">花香 · 女香</div><div class="occ-line">正式 · 晚宴 · 约会</div></div><div class="mini" onclick="showDetail('no5')"><img data-pid="no5" src="images/no5.jpg" alt="五号"><div class="brand">香奈儿</div><h4>五号<small>Chanel N°5</small></h4><div class="fam">花香醛香 · 女香</div><div class="occ-line">正式 · 晚宴 · 重要场合</div></div><div class="mini" onclick="showDetail('black-opium')"><img data-pid="black-opium" src="images/black-opium.jpg" alt="黑鸦片"><div class="brand">YSL</div><h4>黑鸦片<small>YSL Black Opium</small></h4><div class="fam">咖啡花香 · 女香</div><div class="occ-line">派对 · 约会 · 夜晚</div></div><div class="mini" onclick="showDetail('chance')"><img data-pid="chance" src="images/chance.jpg" alt="邂逅柔情"><div class="brand">香奈儿</div><h4>邂逅柔情<small>Chanel Chance Eau Tendre</small></h4><div class="fam">花果香 · 女香</div><div class="occ-line">约会 · 日常 · 春夏</div></div></div>
+    <div class="grid2" id="allGrid"><div class="mini" onclick="showDetail('sauvage')"><img data-pid="sauvage" src="images/sauvage.jpg" alt="旷野"><div class="brand">迪奥</div><h4>旷野<small>Dior Sauvage</small></h4><div class="fam">木质芳香、男香</div><div class="occ-line">日常、约会、派对</div></div><div class="mini" onclick="showDetail('acqua-di-gio')"><img data-pid="acqua-di-gio" src="images/acqua-di-gio.jpg" alt="寄情水"><div class="brand">阿玛尼</div><h4>寄情水<small>Acqua di Giò</small></h4><div class="fam">海洋柑橘、男香</div><div class="occ-line">日常、夏日、运动</div></div><div class="mini" onclick="showDetail('cool-water')"><img data-pid="cool-water" src="images/cool-water.jpg" alt="冷水"><div class="brand">大卫杜夫</div><h4>冷水<small>Davidoff Cool Water</small></h4><div class="fam">海洋芳香、男香</div><div class="occ-line">日常、夏日、运动</div></div><div class="mini" onclick="showDetail('aqva')"><img data-pid="aqva" src="images/aqva.jpg" alt="碧蓝"><div class="brand">宝格丽</div><h4>碧蓝<small>Bvlgari Aqva Pour Homme</small></h4><div class="fam">海洋木质、男香</div><div class="occ-line">约会、夏夜、派对</div></div><div class="mini" onclick="showDetail('issey')"><img data-pid="issey" src="images/issey.jpg" alt="一生之水"><div class="brand">三宅一生</div><h4>一生之水<small>L'Eau d'Issey Pour Homme</small></h4><div class="fam">柑橘木质、男香</div><div class="occ-line">通勤、日常、春夏</div></div><div class="mini" onclick="showDetail('bleu-chanel')"><img data-pid="bleu-chanel" src="images/bleu-chanel.jpg" alt="蔚蓝"><div class="brand">香奈儿</div><h4>蔚蓝<small>Bleu de Chanel</small></h4><div class="fam">木质芳香、男香</div><div class="occ-line">正式、通勤、约会</div></div><div class="mini" onclick="showDetail('aventus')"><img data-pid="aventus" src="images/aventus.jpg" alt="阿文图斯"><div class="brand">Creed</div><h4>阿文图斯<small>Creed Aventus</small></h4><div class="fam">果香木质、男香</div><div class="occ-line">正式、商务、约会</div></div><div class="mini" onclick="showDetail('terre')"><img data-pid="terre" src="images/terre.jpg" alt="大地"><div class="brand">爱马仕</div><h4>大地<small>Terre d'Hermès</small></h4><div class="fam">木质矿物、男香</div><div class="occ-line">秋冬、正式、日常</div></div><div class="mini" onclick="showDetail('oud-wood')"><img data-pid="oud-wood" src="images/oud-wood.jpg" alt="乌木沉香"><div class="brand">Tom Ford</div><h4>乌木沉香<small>Tom Ford Oud Wood</small></h4><div class="fam">木质乌木、中性香</div><div class="occ-line">晚宴、约会、秋冬</div></div><div class="mini" onclick="showDetail('santal33')"><img data-pid="santal33" src="images/santal33.jpg" alt="檀香33"><div class="brand">Le Labo</div><h4>檀香33<small>Le Labo Santal 33</small></h4><div class="fam">木质皮革、中性香</div><div class="occ-line">日常、约会、秋冬</div></div><div class="mini" onclick="showDetail('eros')"><img data-pid="eros" src="images/eros.jpg" alt="爱罗斯"><div class="brand">范思哲</div><h4>爱罗斯<small>Versace Eros</small></h4><div class="fam">清新东方、男香</div><div class="occ-line">派对、约会、夜店</div></div><div class="mini" onclick="showDetail('swy')"><img data-pid="swy" src="images/swy.jpg" alt="成就你挚爱"><div class="brand">阿玛尼</div><h4>成就你挚爱<small>Stronger With You Intensely</small></h4><div class="fam">东方辛辣、男香</div><div class="occ-line">约会、秋冬、晚宴</div></div><div class="mini" onclick="showDetail('mojave')"><img data-pid="mojave" src="images/mojave.jpg" alt="莫哈维之影"><div class="brand">Byredo</div><h4>莫哈维之影<small>Byredo Mojave Ghost</small></h4><div class="fam">木质花香、中性香</div><div class="occ-line">日常、约会、春夏</div></div><div class="mini" onclick="showDetail('coco')"><img data-pid="coco" src="images/coco.jpg" alt="可可小姐"><div class="brand">香奈儿</div><h4>可可小姐<small>Chanel Coco Mademoiselle</small></h4><div class="fam">花香柑橘、女香</div><div class="occ-line">约会、日常、派对</div></div><div class="mini" onclick="showDetail('lavie')"><img data-pid="lavie" src="images/lavie.jpg" alt="美丽人生"><div class="brand">兰蔻</div><h4>美丽人生<small>La Vie Est Belle</small></h4><div class="fam">花香美食、女香</div><div class="occ-line">约会、日常、秋冬</div></div><div class="mini" onclick="showDetail('libre')"><img data-pid="libre" src="images/libre.jpg" alt="自由之水"><div class="brand">YSL</div><h4>自由之水<small>YSL Libre</small></h4><div class="fam">薰衣草花香、女香</div><div class="occ-line">通勤、约会、日常</div></div><div class="mini" onclick="showDetail('jadore')"><img data-pid="jadore" src="images/jadore.jpg" alt="真我"><div class="brand">迪奥</div><h4>真我<small>Dior J'adore</small></h4><div class="fam">花香、女香</div><div class="occ-line">正式、晚宴、约会</div></div><div class="mini" onclick="showDetail('no5')"><img data-pid="no5" src="images/no5.jpg" alt="五号"><div class="brand">香奈儿</div><h4>五号<small>Chanel N°5</small></h4><div class="fam">花香醛香、女香</div><div class="occ-line">正式、晚宴、重要场合</div></div><div class="mini" onclick="showDetail('black-opium')"><img data-pid="black-opium" src="images/black-opium.jpg" alt="黑鸦片"><div class="brand">YSL</div><h4>黑鸦片<small>YSL Black Opium</small></h4><div class="fam">咖啡花香、女香</div><div class="occ-line">派对、约会、夜晚</div></div><div class="mini" onclick="showDetail('chance')"><img data-pid="chance" src="images/chance.jpg" alt="邂逅柔情"><div class="brand">香奈儿</div><h4>邂逅柔情<small>Chanel Chance Eau Tendre</small></h4><div class="fam">花果香、女香</div><div class="occ-line">约会、日常、春夏</div></div></div>
   </div>
 
   <footer>
     <div class="frule"></div>
     闻香<br>
-    香水因人而异，建议先去专柜试香，喜欢再买 · 资料仅供参考
+    香水因人而异，建议先去专柜试香，喜欢再买。资料仅供参考
   </footer>
 </div>
 
@@ -259,15 +258,15 @@ function resultCard(r, i) {
   const p = r.p;
   return '<div class="result" onclick="showDetail(\'' + p.id + '\')">'
     + '<img src="' + p.img + '" alt="' + p.name + '">'
-    + '<div class="info"><span class="rank">N°' + (i + 1) + ' · ' + verdict(r.score) + '</span>'
+    + '<div class="info"><span class="rank">N°' + (i + 1) + ' ' + verdict(r.score) + '</span>'
     + '<h3>' + p.brand + ' ' + p.name + ' <small>' + p.en + '</small></h3>'
     + '<div class="notes"><b>前调</b> ' + p.top + '<br><b>中调</b> ' + p.heart + '<br><b>后调</b> ' + p.base + '</div>'
     + '<div class="tags">' + r.hits.map(h => '<span class="tag hit">命中「' + h + '」</span>').join('') + '</div>'
     + '<div class="tags">' + p.occ.map(o => '<span class="tag occ">' + o + '</span>').join('') + '</div>'
     + '<div class="desc">' + p.desc + '</div>'
-    + '<div class="meta">' + p.family + ' · ' + p.conc + ' · 适合' + p.season + ' · ' + p.gender + '香</div>'
-    + (p.price ? '<div class="dupe-price">' + p.price + ' · 参考价</div>' : '')
-    + (p.alt ? '<div class="alt-flag">有平替 · ' + p.alt.price + '</div>' : '')
+    + '<div class="meta">' + p.family + '、' + p.conc + '、适合' + p.season + '、' + p.gender + '香</div>'
+    + (p.price ? '<div class="dupe-price">' + '参考价 ' + p.price + '</div>' : '')
+    + (p.alt ? '<div class="alt-flag">有平替，' + p.alt.price + '</div>' : '')
     + '</div></div>';
 }
 
@@ -296,10 +295,10 @@ function miniCard(p) {
     + '<img data-pid="' + p.id + '" src="' + p.img + '" alt="' + p.name + '">'
     + '<div class="brand">' + p.brand + '</div>'
     + '<h4>' + p.name + '<small>' + p.en + '</small></h4>'
-    + '<div class="fam">' + p.family + ' · ' + p.gender + '香</div>'
-    + '<div class="occ-line">' + p.occ.slice(0, 3).join(' · ') + '</div>'
-    + (p.price ? '<div class="dupe-price">' + p.price + ' · 参考价</div>' : '')
-    + (p.alt ? '<div class="alt-flag">有平替 · ' + p.alt.price + '</div>' : '')
+    + '<div class="fam">' + p.family + '、' + p.gender + '香</div>'
+    + '<div class="occ-line">' + p.occ.slice(0, 3).join('、') + '</div>'
+    + (p.price ? '<div class="dupe-price">' + '参考价 ' + p.price + '</div>' : '')
+    + (p.alt ? '<div class="alt-flag">有平替，' + p.alt.price + '</div>' : '')
     + '</div>';
 }
 
@@ -322,7 +321,7 @@ function buildFamChips() {
   const order = ['海洋', '柑橘', '东方', '花香', '木质', '芳香', '果香', '琥珀美食', '其他'];
   const groups = order.filter(g => counts[g]);
   document.getElementById('famChips').innerHTML = '<span class="chip on" data-f="all">全部</span>'
-    + groups.map(g => '<span class="chip" data-f="' + g + '">' + g + ' · ' + counts[g] + '</span>').join('');
+    + groups.map(g => '<span class="chip" data-f="' + g + '">' + g + ' ' + counts[g] + '</span>').join('');
 }
 
 function applyAllFilters() {
@@ -362,13 +361,13 @@ function showDetail(id) {
     + '<div><div class="fl">适合季节</div><div class="fv">' + p.season + '</div></div>'
     + '<div><div class="fl">适用</div><div class="fv">' + p.gender + '香</div></div>'
     + '</div>'
-    + (p.price ? '<div style="margin-top:18px;text-align:center"><div class="dupe-price">' + p.price + ' · 参考价</div><div class="dupe-note">价格为参考价，以实际购买为准</div></div>' : '')
+    + (p.price ? '<div style="margin-top:18px;text-align:center"><div class="dupe-price">' + '参考价 ' + p.price + '</div><div class="dupe-note">价格为参考价，以实际购买为准</div></div>' : '')
     + '<div class="label" style="margin-top:22px;text-align:center">适合场合</div>'
     + '<div class="tags" style="justify-content:center">' + p.occ.map(o => '<span class="tag occ">' + o + '</span>').join('') + '</div>'
     + (p.alt ? '<div class="label" style="margin-top:22px;text-align:center">平替推荐</div>'
     + '<div class="dupe"><div class="dupe-name">' + p.alt.brand + ' ' + p.alt.name + '</div>'
     + '<div class="dupe-en">' + p.alt.en + '</div>'
-    + '<div class="dupe-price">' + p.alt.price + ' · 参考价</div>'
+    + '<div class="dupe-price">' + '参考价 ' + p.alt.price + '</div>'
     + '<div class="dupe-why">' + p.alt.why + '</div>'
     + '<div class="dupe-note">平替指味道接近的平价香水，不是仿冒；价格为参考价，以实际购买为准</div></div>' : '')
     + '<div class="label" style="margin-top:22px;text-align:center">这样喷更好</div>'
