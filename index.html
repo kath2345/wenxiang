@@ -7,20 +7,25 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0A0B; --surface: #141416; --surface-2: #1E1E20;
+    --line: #26262A; --line-soft: #3A3A3E;
+    --text: #F2EDE3; --text-2: #C9C4B8; --muted: #9A958A; --faint: #6E6A60;
+    --gold: #C9A96A; --gold-deep: #A68A56; --gold-light: #D8BC7E;
+  }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   html { scroll-behavior: smooth; }
-  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #0A0A0B; color: #F2EDE3; line-height: 1.65; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
   .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; }
-  .eyebrow { font-size: 12px; letter-spacing: 6px; text-transform: uppercase; color: #A68A56; }
+  .eyebrow { font-size: 12px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold-deep); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .noscript-note { background: #141416; border: 1px solid #26262A; color: #9A958A; border-radius: 10px; padding: 12px 16px; font-size: 13px; text-align: center; margin-top: 16px; line-height: 1.8; }
+  .noscript-note { background: var(--surface); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 12px 16px; font-size: 13px; text-align: center; margin-top: 16px; line-height: 1.8; }
   /* nav over hero */
   .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; padding: 20px 22px; color: #FFF; }
   .nav .logo { font-family: "Songti SC", "STSong", serif; font-size: 22px; letter-spacing: 10px; }
   .nav .links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 11px; letter-spacing: 3px; margin-left: 16px; text-transform: uppercase; }
   /* hero */
-  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #111; }
+  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--surface); }
   .hero-slide { position: absolute; inset: 0; opacity: 0; animation: heroFade 16s ease-in-out infinite; }
   .hero-slide:nth-child(2) { animation-delay: 8s; }
   .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenburns 16s ease-in-out infinite alternate; }
@@ -33,19 +38,19 @@
   @keyframes heroFade { 0% { opacity: 0; } 6% { opacity: 1; } 50% { opacity: 1; } 56% { opacity: 0; } 100% { opacity: 0; } }
   .hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,0) 42%, rgba(0,0,0,.68)); z-index: 1; }
   .hero .hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 60px; color: #FFF; z-index: 2; }
-  .hero .eyebrow { color: #C9A96A; }
+  .hero .eyebrow { color: var(--gold); letter-spacing: 2px; }
   .hero h1 { font-family: "Songti SC", "STSong", serif; font-size: clamp(96px, 28vw, 190px); line-height: 1.05; letter-spacing: 30px; text-indent: 30px; font-weight: 600; margin: 12px 0 4px; }
   .hero .tagline { font-size: 15px; letter-spacing: 7px; color: rgba(255,255,255,.92); }
   .hero .handle { position: absolute; left: 24px; bottom: 16px; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,.55); z-index: 2; }
-  .hero .rule { width: 56px; height: 1px; background: #C9A96A; margin: 20px 0; }
-  .hero-cta { display: inline-block; border: 1px solid #C9A96A; color: #0A0A0B; text-decoration: none; padding: 16px 36px; font-size: 13px; letter-spacing: 5px; text-indent: 5px; border-radius: 999px; background: #C9A96A; font-weight: 600; box-shadow: 0 8px 28px rgba(201,169,106,.35); }
-  .hero-cta:active { background: #D8BC7E; }
-  .js .hero-text > * { opacity: 0; animation: heroIn .9s cubic-bezier(.22,.61,.36,1) forwards; }
-  .js .hero-text .eyebrow { animation-delay: .15s; }
-  .js .hero-text h1 { animation-delay: .3s; }
-  .js .hero-text .tagline { animation-delay: .5s; }
-  .js .hero-text .rule { animation-delay: .65s; }
-  .js .hero-text .hero-cta { animation-delay: .8s; }
+  .hero .rule { width: 56px; height: 1px; background: var(--gold); margin: 20px 0; }
+  .hero-cta { display: inline-block; border: 1px solid var(--gold); color: var(--bg); text-decoration: none; padding: 16px 36px; font-size: 13px; letter-spacing: 5px; text-indent: 5px; border-radius: 999px; background: var(--gold); font-weight: 600; }
+  .hero-cta:active { background: var(--gold-light); }
+  .js .hero-text > * { opacity: 0; animation: heroIn .6s cubic-bezier(.22,.61,.36,1) forwards; }
+  .js .hero-text .eyebrow { animation-delay: .08s; }
+  .js .hero-text h1 { animation-delay: .16s; }
+  .js .hero-text .tagline { animation-delay: .24s; }
+  .js .hero-text .rule { animation-delay: .32s; }
+  .js .hero-text .hero-cta { animation-delay: .4s; }
   @keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .hero-slide, .hero-slide img, .js .hero-text > * { animation: none !important; }
@@ -56,10 +61,10 @@
   h2 { font-family: "Songti SC", "STSong", serif; font-size: clamp(34px, 6.5vw, 44px); line-height: 1.25; margin: 12px 0 6px; letter-spacing: 6px; font-weight: 600; }
   .center { text-align: center; }
   .sec { margin-top: clamp(76px, 12vw, 120px); }
-  .sub { font-size: 14px; color: #9A958A; line-height: 1.9; }
-  .goldrule { width: 40px; height: 1px; background: #C9A96A; margin: 18px 0; }
+  .sub { font-size: 14px; color: var(--muted); line-height: 1.9; }
+  .goldrule { width: 40px; height: 1px; background: var(--gold); margin: 18px 0; }
   .goldrule.center { margin-left: auto; margin-right: auto; }
-  .btn-black { width: 100%; margin-top: 20px; background: #C9A96A; color: #0A0A0B; border: none; border-radius: 999px; padding: 16px; font-size: 15px; letter-spacing: 8px; text-indent: 8px; cursor: pointer; font-family: "Songti SC", "STSong", serif; }
+  .btn-black { width: 100%; margin-top: 20px; background: var(--gold); color: var(--bg); border: none; border-radius: 999px; padding: 16px; font-size: 15px; letter-spacing: 8px; text-indent: 8px; cursor: pointer; font-family: "Songti SC", "STSong", serif; }
   .btn-black:active { opacity: .8; }
   /* image band */
   .band { position: relative; margin: clamp(76px, 12vw, 120px) -20px 0; height: 320px; overflow: hidden; }
@@ -68,79 +73,79 @@
   .band .band-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #FFF; font-family: "Songti SC", "STSong", serif; font-size: clamp(24px, 5vw, 34px); letter-spacing: 10px; text-indent: 10px; padding: 0 20px; }
   .band .band-sub { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: 5px; }
   .card { background: transparent; border: none; border-radius: 0; padding: 8px 0 0; margin-top: 20px; }
-  textarea { width: 100%; border: none; border-bottom: 1px solid #3A3A3E; padding: 10px 2px 14px; font-size: 22px; line-height: 1.6; resize: none; outline: none; font-family: "Songti SC", "STSong", serif; background: transparent; color: #F2EDE3; }
-  textarea:focus { border-bottom-color: #C9A96A; }
-  textarea::placeholder { color: #6E6A60; font-style: italic; }
+  textarea { width: 100%; border: none; border-bottom: 1px solid var(--line-soft); padding: 10px 2px 14px; font-size: 22px; line-height: 1.6; resize: none; outline: none; font-family: "Songti SC", "STSong", serif; background: transparent; color: var(--text); }
+  textarea:focus { border-bottom-color: var(--gold); }
+  textarea::placeholder { color: var(--faint); font-style: italic; }
   .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  .pill { border: 1px solid #3A3A3E; background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: #C9C4B8; letter-spacing: 2px; }
-  .pill.on { background: #C9A96A; border-color: #C9A96A; color: #0A0A0B; }
+  .pill { border: 1px solid var(--line-soft); background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--text-2); letter-spacing: 2px; }
+  .pill.on { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { border: 1px solid #3A3A3E; background: transparent; border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: #C9C4B8; }
-  .chip:hover { border-color: #C9A96A; color: #C9A96A; }
-  .chip.on { background: #C9A96A; border-color: #C9A96A; color: #0A0A0B; }
-  .label { font-size: 11px; letter-spacing: 3px; color: #A68A56; margin-bottom: 10px; text-transform: uppercase; }
+  .chip { border: 1px solid var(--line-soft); background: transparent; border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-2); }
+  .chip:hover { border-color: var(--gold); color: var(--gold); }
+  .chip.on { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .label { font-size: 11px; letter-spacing: 3px; color: var(--gold-deep); margin-bottom: 10px; text-transform: uppercase; }
   /* results */
-  .result { display: flex; gap: 16px; background: #141416; border: 1px solid #26262A; border-radius: 2px; padding: 20px; margin-top: 14px; animation: fadeUp .6s ease both; cursor: pointer; }
-  .result:hover { border-color: #C9A96A; }
+  .result { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 20px; margin-top: 14px; animation: fadeUp .6s ease both; cursor: pointer; }
+  .result:hover { border-color: var(--gold); }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .result img { width: 108px; height: 136px; object-fit: cover; border-radius: 4px; background: #1E1E20; flex-shrink: 0; }
+  .result img { width: 108px; height: 136px; object-fit: cover; border-radius: 4px; background: var(--surface-2); flex-shrink: 0; }
   .result .info { flex: 1; min-width: 0; }
-  .rank { display: inline-block; font-size: 11px; letter-spacing: 3px; color: #A68A56; margin-bottom: 4px; text-transform: uppercase; }
+  .rank { display: inline-block; font-size: 11px; letter-spacing: 3px; color: var(--gold-deep); margin-bottom: 4px; text-transform: uppercase; }
   .result h3 { font-family: "Songti SC", "STSong", serif; font-size: 21px; line-height: 1.35; font-weight: 600; }
-  .result h3 small { display: block; font-size: 12px; color: #9A948A; font-weight: normal; letter-spacing: 1px; font-style: italic; margin-top: 2px; }
-  .notes { font-size: 13px; color: #C9C4B8; margin-top: 8px; line-height: 1.9; }
-  .notes b { color: #F2EDE3; font-weight: 600; }
+  .result h3 small { display: block; font-size: 12px; color: var(--muted); font-weight: normal; letter-spacing: 1px; font-style: italic; margin-top: 2px; }
+  .notes { font-size: 14px; color: var(--text-2); margin-top: 8px; line-height: 1.9; }
+  .notes b { color: var(--text); font-weight: 600; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .tag { background: #1E1E20; color: #9A958A; font-size: 12px; border-radius: 999px; padding: 2px 10px; }
-  .tag.occ { background: transparent; border: 1px solid #3A3A3E; color: #C9A96A; }
-  .tag.hit { background: #C9A96A; color: #0A0A0B; }
-  .alt-flag { font-size: 11px; color: #C9A96A; letter-spacing: 2px; margin-top: 4px; }
-  .dupe { border: 1px solid #3A3A3E; border-radius: 2px; padding: 18px 16px; text-align: center; background: #141416; }
+  .tag { background: var(--surface-2); color: var(--muted); font-size: 12px; border-radius: 999px; padding: 2px 10px; }
+  .tag.occ { background: transparent; border: 1px solid var(--line-soft); color: var(--gold); }
+  .tag.hit { background: var(--gold); color: var(--bg); }
+  .alt-flag { font-size: 11px; color: var(--gold); letter-spacing: 2px; margin-top: 4px; }
+  .dupe { border: 1px solid var(--line-soft); border-radius: 4px; padding: 18px 16px; text-align: center; background: var(--surface); }
   .dupe-name { font-family: "Songti SC", "STSong", serif; font-size: 20px; }
-  .dupe-en { font-size: 12px; color: #9A948A; font-style: italic; margin-top: 2px; }
-  .dupe-price { font-size: 13px; color: #C9A96A; margin-top: 8px; letter-spacing: 2px; }
-  .dupe-why { font-size: 13px; color: #C9C4B8; margin-top: 6px; line-height: 1.9; }
-  .dupe-note { font-size: 11px; color: #6E6A60; margin-top: 10px; line-height: 1.8; }
-  .desc { font-size: 14px; margin-top: 10px; color: #C9C4B8; font-family: "Songti SC", "STSong", serif; font-style: italic; }
-  .meta { font-size: 12px; color: #9A948A; margin-top: 8px; letter-spacing: 1px; }
-  .empty { text-align: center; color: #8A857B; font-size: 14px; padding: 24px 0 8px; }
+  .dupe-en { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; }
+  .dupe-price { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--gold); margin-top: 8px; letter-spacing: 2px; }
+  .dupe-why { font-size: 14px; color: var(--text-2); margin-top: 6px; line-height: 1.9; }
+  .dupe-note { font-size: 11px; color: var(--faint); margin-top: 10px; line-height: 1.8; }
+  .desc { font-size: 14px; margin-top: 10px; color: var(--text-2); font-family: "Songti SC", "STSong", serif; font-style: italic; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: 1px; }
+  .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 0 8px; }
   /* product grid */
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 20px; margin-top: 26px; }
   @media (min-width: 640px) { .grid2 { grid-template-columns: repeat(3, 1fr); gap: 48px 24px; } }
   .mini { cursor: pointer; animation: fadeUp .5s ease both; text-align: center; }
-  .mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #1E1E20; display: block; border-radius: 0; transition: transform .6s ease; }
+  .mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-2); display: block; border-radius: 0; transition: transform .6s ease; }
   .mini:hover img { transform: scale(1.03); }
-  .mini .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #A68A56; margin-top: 10px; }
+  .mini .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-deep); margin-top: 10px; }
   .mini h4 { font-family: "Songti SC", "STSong", serif; font-size: 20px; line-height: 1.4; font-weight: 600; margin-top: 2px; }
-  .mini h4 small { display: block; font-size: 11px; color: #9A948A; font-weight: normal; font-style: italic; margin-top: 2px; }
-  .mini .fam { font-size: 12px; color: #8A857B; margin-top: 6px; letter-spacing: 1px; }
-  .mini .occ-line { font-size: 12px; color: #8A857B; margin-top: 2px; }
+  .mini h4 small { display: block; font-size: 11px; color: var(--muted); font-weight: normal; font-style: italic; margin-top: 2px; }
+  .mini .fam { font-size: 12px; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+  .mini .occ-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
   /* detail sheet */
   .detail { display: none; position: fixed; inset: 0; background: rgba(10,10,11,.6); z-index: 10; align-items: flex-end; justify-content: center; }
   .detail.open { display: flex; }
-  .sheet { background: #161618; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; overflow-x: hidden; border-radius: 12px 12px 0 0; padding: 0; position: relative; }
+  .sheet { background: var(--surface); width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; overflow-x: hidden; border-radius: 12px 12px 0 0; padding: 0; position: relative; }
   .detail.open .sheet { animation: sheetIn .35s cubic-bezier(.22,.61,.36,1) both; }
   @keyframes sheetIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   .sheet img { width: 100%; height: 380px; object-fit: cover; border-radius: 12px 12px 0 0; display: block; }
   .sheet h3 { font-family: "Songti SC", "STSong", serif; font-size: 34px; margin-top: 6px; text-align: center; letter-spacing: 4px; }
   .sheet .meta { text-align: center; }
   .sheet .close { position: absolute; top: 14px; right: 14px; z-index: 2; border: 1px solid rgba(255,255,255,.35); background: rgba(10,10,11,.5); width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; color: #FFF; }
-  .note-row { display: flex; gap: 14px; padding: 13px 2px; border-bottom: 1px solid #26262A; text-align: left; }
+  .note-row { display: flex; gap: 14px; padding: 13px 2px; border-bottom: 1px solid var(--line); text-align: left; }
   .note-row:last-child { border-bottom: none; }
-  .note-row .nl { width: 42px; flex-shrink: 0; font-size: 12px; letter-spacing: 3px; color: #A68A56; padding-top: 2px; }
-  .note-row .nv { font-size: 14px; color: #E8E2D6; line-height: 1.9; }
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1px solid #26262A; border-bottom: 1px solid #26262A; padding: 18px 0; margin-top: 20px; text-align: center; }
-  .facts .fl { font-size: 10px; letter-spacing: 3px; color: #A68A56; text-transform: uppercase; }
+  .note-row .nl { width: 42px; flex-shrink: 0; font-size: 12px; letter-spacing: 3px; color: var(--gold-deep); padding-top: 2px; }
+  .note-row .nv { font-size: 14px; color: var(--text); line-height: 1.9; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin-top: 20px; text-align: center; }
+  .facts .fl { font-size: 10px; letter-spacing: 3px; color: var(--gold-deep); text-transform: uppercase; }
   .facts .fv { font-size: 14px; margin-top: 5px; }
-  .tip { border-left: 2px solid #C9A96A; padding: 4px 0 4px 14px; text-align: left; }
+  .tip { border-left: 2px solid var(--gold); padding: 4px 0 4px 14px; text-align: left; }
   @media (min-width: 640px) {
     .detail { align-items: center; padding: 24px; }
-    .sheet { border-radius: 2px; box-shadow: 0 30px 80px rgba(0,0,0,.65); max-width: 680px; }
-    .sheet img { border-radius: 2px 2px 0 0; }
+    .sheet { border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.65); max-width: 680px; }
+    .sheet img { border-radius: 12px 12px 0 0; }
   }
   @media (max-width: 480px) { .facts { grid-template-columns: repeat(2, 1fr); } }
-  footer { text-align: center; color: #6E6A60; font-size: 12px; margin-top: 96px; line-height: 2.2; letter-spacing: 2px; }
-  footer .frule { width: 40px; height: 1px; background: #C9A96A; margin: 0 auto 14px; }
+  footer { text-align: center; color: var(--faint); font-size: 12px; margin-top: 96px; line-height: 2.2; letter-spacing: 2px; }
+  footer .frule { width: 40px; height: 1px; background: var(--gold); margin: 0 auto 14px; }
 </style>
 </head>
 <body>
@@ -153,19 +158,19 @@
       <div class="links"><a href="#find">找香</a><a href="#occ">场合</a><a href="#all">全部</a></div>
     </div>
     <div class="hero-text">
-      <div class="eyebrow">一百款大牌 · 按感觉找香</div>
+      <div class="eyebrow">100 款大牌香水，写一句话就能找到</div>
       <h1>闻香</h1>
-      <div class="tagline">黑夜里的一瓶香</div>
+      <div class="tagline">写下你的感觉，找到那一瓶</div>
       <div class="rule"></div>
-      <a class="hero-cta" href="#find">开始找香 ↓</a>
+      <a class="hero-cta" href="#find">写一句感觉，开始找香</a>
     </div>
     <div class="handle">@Yu</div>
   </div>
   <div class="wrap">
-  <noscript><div class="noscript-note">✦ 小提示：在 Safari / 浏览器里打开，体验更完整哦 ✦</div></noscript>
+  <noscript><div class="noscript-note">小提示：在 Safari / 浏览器里打开，体验更完整哦</div></noscript>
 
   <div class="card sec" id="find">
-    <div class="label">01 · Find · 说出你的感觉</div>
+    <div class="label">说出你的感觉</div>
     <textarea id="q" rows="2" placeholder="比如：像是深蓝色大海的海浪……"></textarea>
     <div class="pills" id="genderPills">
       <button class="pill on" data-g="all">不限男女</button>
@@ -187,11 +192,9 @@
     <img src="images/mood-ocean.jpg" alt="深蓝大海">
     <div class="shade"></div>
     <div class="band-text">香气，是一片风景</div>
-    <div class="band-sub">S C E N T &nbsp;·&nbsp; I S &nbsp; A &nbsp; L A N D S C A P E</div>
   </div>
 
   <div class="sec" id="occ">
-    <div class="eyebrow center">02 · Occasion · 按场合选</div>
     <h2 class="center">今天要去哪</h2>
     <div class="goldrule center"></div>
     <div class="sub center">点一个场合，看看适合喷什么</div>
@@ -200,10 +203,9 @@
   </div>
 
   <div class="sec" id="all">
-    <div class="eyebrow center">03 · Collection · 全部香水</div>
-    <h2 class="center">一百款，慢慢挑</h2>
-    <div class="goldrule center"></div>
-    <div class="sub center">点击任意一款看详情</div>
+    <h2>一百款，慢慢挑</h2>
+    <div class="goldrule"></div>
+    <div class="sub">点击任意一款看详情</div>
     <div style="margin-top:16px">
       <div class="label">适用性别</div>
       <div class="pills" id="allFilter" style="margin-top:10px">
@@ -239,7 +241,7 @@
 <div class="detail" id="detail">
   <div class="sheet" id="sheet"></div>
 </div>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 let PERFUMES = [];
 let allGender = 'all', allFam = 'all', allSeason = 'all';
@@ -264,6 +266,7 @@ function resultCard(r, i) {
     + '<div class="tags">' + p.occ.map(o => '<span class="tag occ">' + o + '</span>').join('') + '</div>'
     + '<div class="desc">' + p.desc + '</div>'
     + '<div class="meta">' + p.family + ' · ' + p.conc + ' · 适合' + p.season + ' · ' + p.gender + '香</div>'
+    + (p.price ? '<div class="dupe-price">' + p.price + ' · 参考价</div>' : '')
     + (p.alt ? '<div class="alt-flag">有平替 · ' + p.alt.price + '</div>' : '')
     + '</div></div>';
 }
@@ -295,6 +298,7 @@ function miniCard(p) {
     + '<h4>' + p.name + '<small>' + p.en + '</small></h4>'
     + '<div class="fam">' + p.family + ' · ' + p.gender + '香</div>'
     + '<div class="occ-line">' + p.occ.slice(0, 3).join(' · ') + '</div>'
+    + (p.price ? '<div class="dupe-price">' + p.price + ' · 参考价</div>' : '')
     + (p.alt ? '<div class="alt-flag">有平替 · ' + p.alt.price + '</div>' : '')
     + '</div>';
 }
@@ -358,6 +362,7 @@ function showDetail(id) {
     + '<div><div class="fl">适合季节</div><div class="fv">' + p.season + '</div></div>'
     + '<div><div class="fl">适用</div><div class="fv">' + p.gender + '香</div></div>'
     + '</div>'
+    + (p.price ? '<div style="margin-top:18px;text-align:center"><div class="dupe-price">' + p.price + ' · 参考价</div><div class="dupe-note">价格为参考价，以实际购买为准</div></div>' : '')
     + '<div class="label" style="margin-top:22px;text-align:center">适合场合</div>'
     + '<div class="tags" style="justify-content:center">' + p.occ.map(o => '<span class="tag occ">' + o + '</span>').join('') + '</div>'
     + (p.alt ? '<div class="label" style="margin-top:22px;text-align:center">平替推荐</div>'
@@ -412,8 +417,6 @@ document.getElementById('seasonPills').addEventListener('click', e => {
   b.classList.add('on'); allSeason = b.dataset.s; applyAllFilters();
 });
 document.getElementById('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .1});
-document.querySelectorAll('.card, h2').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 loadPerfumes();
 </script>
 </body>
