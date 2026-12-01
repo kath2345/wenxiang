@@ -10,7 +10,7 @@
   :root {
     --bg: #0A0A0B; --surface: #141416; --surface-2: #1E1E20;
     --line: #26262A; --line-soft: #3A3A3E;
-    --text: #F2EDE3; --text-2: #C9C4B8; --muted: #9A958A; --faint: #6E6A60;
+    --text: #F2EDE3; --text-2: #C9C4B8; --muted: #9A958A; --faint: #8A8578;
     --gold: #C9A96A; --gold-deep: #A68A56; --gold-light: #D8BC7E;
   }
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -72,7 +72,6 @@
   .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .band .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.45)); }
   .band .band-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; color: #FFF; font-family: "Songti SC", "STSong", serif; font-size: clamp(24px, 5vw, 34px); letter-spacing: 10px; text-indent: 10px; padding: 0 20px; }
-  .band .band-sub { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: 5px; }
   .card { background: transparent; border: none; border-radius: 0; padding: 8px 0 0; margin-top: 20px; }
   textarea { width: 100%; border: none; border-bottom: 1px solid var(--line-soft); padding: 10px 2px 14px; font-size: clamp(24px, 5.5vw, 32px); line-height: 1.5; resize: none; outline: none; font-family: "Songti SC", "STSong", serif; background: transparent; color: var(--text); }
   textarea:focus { border-bottom-color: var(--gold); }
@@ -81,6 +80,7 @@
   .pill { border: 1px solid var(--line-soft); background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--text-2); letter-spacing: 2px; }
   .pill.on { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  #occChips { justify-content: center; }
   .chip { border: 1px solid var(--line-soft); background: transparent; border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-2); }
   .chip:hover { border-color: var(--gold); color: var(--gold); }
   .chip.on { background: var(--gold); border-color: var(--gold); color: var(--bg); }
@@ -114,7 +114,7 @@
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 20px; margin-top: 26px; }
   @media (min-width: 640px) { .grid2 { grid-template-columns: repeat(3, 1fr); gap: 48px 24px; } }
   .mini { cursor: pointer; animation: fadeUp .5s ease both; text-align: center; }
-  .mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-2); display: block; border-radius: 0; transition: transform .6s ease; }
+  .mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-2); display: block; border-radius: 4px; transition: transform .6s ease; }
   .mini:hover img { transform: scale(1.03); }
   .mini .brand { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-deep); margin-top: 10px; }
   .mini h4 { font-family: "Songti SC", "STSong", serif; font-size: 20px; line-height: 1.4; font-weight: 600; margin-top: 2px; }
@@ -130,7 +130,7 @@
   .sheet img { width: 100%; height: 380px; object-fit: cover; border-radius: 12px 12px 0 0; display: block; }
   .sheet h3 { font-family: "Songti SC", "STSong", serif; font-size: 34px; margin-top: 6px; text-align: center; letter-spacing: 4px; }
   .sheet .meta { text-align: center; }
-  .sheet .close { position: absolute; top: 14px; right: 14px; z-index: 2; border: 1px solid rgba(255,255,255,.35); background: rgba(10,10,11,.5); width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; color: #FFF; }
+  .sheet .close { position: absolute; top: 14px; right: 14px; z-index: 2; border: 1px solid rgba(255,255,255,.35); background: rgba(10,10,11,.5); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .note-row { display: flex; gap: 14px; padding: 13px 2px; border-bottom: 1px solid var(--line); text-align: left; }
   .note-row:last-child { border-bottom: none; }
   .note-row .nl { width: 42px; flex-shrink: 0; font-size: 12px; letter-spacing: 3px; color: var(--gold-deep); padding-top: 2px; }
@@ -256,7 +256,7 @@ function verdict(score) { return score >= 6 ? '很搭' : score >= 3 ? '很接近
 
 function resultCard(r, i) {
   const p = r.p;
-  return '<div class="result" onclick="showDetail(\'' + p.id + '\')">'
+  return '<div class="result" tabindex="0" role="button" onclick="showDetail(\'' + p.id + '\')">'
     + '<img src="' + p.img + '" alt="' + p.name + '">'
     + '<div class="info"><span class="rank">N°' + (i + 1) + ' ' + verdict(r.score) + '</span>'
     + '<h3>' + p.brand + ' ' + p.name + ' <small>' + p.en + '</small></h3>'
@@ -291,7 +291,7 @@ function runSearch() {
 }
 
 function miniCard(p) {
-  return '<div class="mini" onclick="showDetail(\'' + p.id + '\')">'
+  return '<div class="mini" tabindex="0" role="button" onclick="showDetail(\'' + p.id + '\')">'
     + '<img data-pid="' + p.id + '" src="' + p.img + '" alt="' + p.name + '">'
     + '<div class="brand">' + p.brand + '</div>'
     + '<h4>' + p.name + '<small>' + p.en + '</small></h4>'
@@ -342,7 +342,7 @@ function renderOcc(occ) {
 function showDetail(id) {
   const p = PERFUMES.find(x => x.id === id);
   document.getElementById('sheet').innerHTML =
-    '<button class="close" onclick="closeDetail()">✕</button>'
+    '<button class="close" onclick="closeDetail()" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
     + '<img src="' + p.img + '" alt="' + p.name + '">'
     + '<div style="padding:6px 24px 40px">'
     + '<div class="brand" style="text-align:center;margin-top:20px;font-size:12px">' + p.brand + '</div>'
@@ -416,7 +416,14 @@ document.getElementById('seasonPills').addEventListener('click', e => {
   b.classList.add('on'); allSeason = b.dataset.s; applyAllFilters();
 });
 document.getElementById('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
+/* keyboard: Enter/Space opens the focused card or chip (divs/spans, not native buttons) */
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('chip') || e.target.classList.contains('result') || e.target.classList.contains('mini'))) {
+    e.preventDefault(); e.target.click();
+  }
+});
 loadPerfumes();
+document.querySelectorAll('.chip').forEach(c => { c.tabIndex = 0; c.setAttribute('role', 'button'); });
 </script>
 <script data-goatcounter="https://wenxiang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
