@@ -21,10 +21,13 @@
   .eyebrow { font-size: 12px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold-deep); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
   .noscript-note { background: var(--surface); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 12px 16px; font-size: 13px; text-align: center; margin-top: 16px; line-height: 1.8; }
-  /* nav over hero */
+  /* nav over hero — target image: logo left, links centered, gold underline on current page */
   .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; padding: 20px 22px; color: #FFF; }
   .nav .logo { font-family: "Songti SC", "STSong", serif; font-size: 22px; letter-spacing: 10px; }
-  .nav .links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 11px; letter-spacing: 3px; margin-left: 16px; text-transform: uppercase; }
+  .nav .links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 28px; }
+  .nav .links a { color: rgba(255,255,255,.9); text-decoration: none; font-size: 15px; letter-spacing: 2px; padding-bottom: 4px; }
+  .nav .links a.on { color: var(--gold); border-bottom: 2px solid var(--gold); }
+  @media (max-width: 640px) { .nav .links { gap: 14px; } .nav .links a { font-size: 13px; } }
   /* hero */
   .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--surface); }
   .hero-slide { position: absolute; inset: 0; opacity: 0; animation: heroFade 16s ease-in-out infinite; }
@@ -44,14 +47,18 @@
   .hero .tagline { font-size: 15px; letter-spacing: 7px; color: rgba(255,255,255,.92); }
   .hero .handle { position: absolute; left: 24px; bottom: 16px; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,.55); z-index: 2; }
   .hero .rule { width: 56px; height: 1px; background: var(--gold); margin: 20px 0; }
-  .hero-cta { display: inline-block; border: 1px solid var(--gold); color: var(--bg); text-decoration: none; padding: 16px 36px; font-size: 13px; letter-spacing: 5px; text-indent: 5px; border-radius: 999px; background: var(--gold); font-weight: 600; }
-  .hero-cta:active { background: var(--gold-light); }
+  /* hero search — target image: single-line bar with gold 搜索 button, the primary action */
+  .hero-search { display: flex; align-items: center; max-width: 640px; margin-top: 20px; background: rgba(10,10,11,.55); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 6px 6px 20px; }
+  .hero-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #FFF; font-size: 16px; font-family: "Songti SC", "STSong", serif; }
+  .hero-search input::placeholder { color: rgba(255,255,255,.65); font-style: italic; }
+  .hero-search button { flex-shrink: 0; background: var(--gold); color: var(--bg); border: none; border-radius: 999px; padding: 12px 28px; font-size: 15px; letter-spacing: 4px; cursor: pointer; font-family: "Songti SC", "STSong", serif; font-weight: 600; }
+  .hero-search button:active { background: var(--gold-light); }
   .js .hero-text > * { opacity: 0; animation: heroIn .6s cubic-bezier(.22,.61,.36,1) forwards; }
   .js .hero-text .eyebrow { animation-delay: .08s; }
   .js .hero-text h1 { animation-delay: .16s; }
   .js .hero-text .tagline { animation-delay: .24s; }
   .js .hero-text .rule { animation-delay: .32s; }
-  .js .hero-text .hero-cta { animation-delay: .4s; }
+  .js .hero-text .hero-search { animation-delay: .4s; }
   @keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .hero-slide, .hero-slide img, .js .hero-text > * { animation: none !important; }
@@ -113,6 +120,7 @@
   /* product grid */
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 20px; margin-top: 26px; }
   @media (min-width: 640px) { .grid2 { grid-template-columns: repeat(3, 1fr); gap: 48px 24px; } }
+  @media (min-width: 1024px) { .grid2 { grid-template-columns: repeat(4, 1fr); } }
   .mini { cursor: pointer; animation: fadeUp .5s ease both; text-align: center; }
   .mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface-2); display: block; border-radius: 4px; transition: transform .6s ease; }
   .mini:hover img { transform: scale(1.03); }
@@ -150,20 +158,23 @@
 </style>
 </head>
 <body>
-  <div class="hero">
+  <div class="hero" id="top">
     <div class="hero-slide"><img src="images/hero.jpg" alt="香水"></div>
     <div class="hero-slide"><img class="hero-l" src="images/hero-2.jpg" alt="香水"><img class="hero-p" src="images/hero-2-portrait.jpg" alt="香水"></div>
     <div class="shade"></div>
     <div class="nav">
       <div class="logo">闻香</div>
-      <div class="links"><a href="#find">找香</a><a href="#occ">场合</a><a href="#all">全部</a></div>
+      <div class="links"><a href="#top" class="on">首页</a><a href="#find">找香</a><a href="#occ">场合</a><a href="#all">全部</a></div>
     </div>
     <div class="hero-text">
       <div class="eyebrow">100 款大牌香水，写一句话就能找到</div>
       <h1>闻香</h1>
       <div class="tagline">写下你的感觉，找到那一瓶</div>
       <div class="rule"></div>
-      <a class="hero-cta" href="#find">写一句感觉，开始找香</a>
+      <form class="hero-search" id="heroSearch" role="search">
+        <input id="heroQ" type="search" aria-label="写下你的感觉" placeholder="比如：像是深蓝色大海的海浪……">
+        <button type="submit">搜索</button>
+      </form>
     </div>
     <div class="handle">@Yu</div>
   </div>
@@ -394,6 +405,11 @@ document.getElementById('occChips').addEventListener('click', e => {
   if (e.target.classList.contains('chip')) renderOcc(e.target.textContent);
 });
 document.getElementById('goBtn').addEventListener('click', runSearch);
+document.getElementById('heroSearch').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('q').value = document.getElementById('heroQ').value.trim();
+  runSearch();
+});
 document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runSearch(); } });
 document.getElementById('genderPills').addEventListener('click', e => {
   const b = e.target.closest('.pill'); if (!b) return;
